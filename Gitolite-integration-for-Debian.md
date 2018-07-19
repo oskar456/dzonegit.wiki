@@ -1,5 +1,3 @@
-# Gitolite integration for Debian
-
 * install `gitolite3` as well as `python3-pip` and `bind9utils` packages.
 
 * edit `/etc/gitolite3/gitolite.rc`:
