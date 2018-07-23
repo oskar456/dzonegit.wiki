@@ -4,6 +4,7 @@
   - set `UMASK` to `0007` or `0002` to allow group members modifying the checked out directory
   - set `GIT_CONFIG_KEYS` to `dzonegit\..*` to allow per repository config
   - uncomment `LOCAL_CODE                =>  "$ENV{HOME}/local"` to allow hook instalation
+  - uncomment `repo-specific-hooks` feature
 
 * Add user `bind` to the `git` group (to be able to write journal files into the checked out repository) as well se `git` user to the `bind` group (to be able to use `rndc` command)
 
@@ -17,13 +18,15 @@
 * symlink hooks to the gitolite directory:
 
       cd /var/lib/gitolite3/
-      mkdir -p local/hooks/common
-      for h in pre-receive post-receive; do ln -s $(which dzonegit-$h) local/hooks/common/$h; done
+      mkdir -p local/hooks/repo-specific/
+      for h in dzonegit-pre-receive dzonegit-post-receive; do ln -s $(which $h) local/hooks/repo-specific/$h; done
       
 * clone the admin repository, setup users, keys and repositories as usual. Add per repo config variables like this:
 
       repo dns-masters
-          RW     =   @masters
+          RW+     =   @masters
+          option hook.pre-receive = dzonegit-pre-receive
+          option hook.post-receive = dzonegit-post-receive
           config dzonegit.checkoutpath = /var/lib/dzonegit/dns-masters/
           config dzonegit.conffiletemplate = /var/lib/dzonegit/conftemplate-bind.json
           config dzonegit.conffilepath = /var/lib/dzonegit/dns-masters-bind.conf
