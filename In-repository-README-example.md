@@ -63,11 +63,11 @@ Installing the pre-commit checks
  - install [dzonegit](https://pypi.org/project/dzonegit/) Python package,
    preferrably into a virtual environment:
 
-    $ python3 -m venv .venv
-    $ source .venv/bin/activate
-    (.venv)$ pip install dzonegit
-    (.venv)$ deactivate
+        $ python3 -m venv .venv
+        $ source .venv/bin/activate
+        (.venv)$ pip install dzonegit
+        (.venv)$ deactivate
 
  - create a symlink into the hooks directory:
 
-    $ ln -s ../../.venv/bin/dzonegit-pre-commit .git/hooks/pre-commit
+        $ ln -s ../../.venv/bin/dzonegit-pre-commit .git/hooks/pre-commit
