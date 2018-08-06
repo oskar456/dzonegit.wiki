@@ -8,18 +8,18 @@
 
 * Add user `bind` to the `git` group (to be able to write journal files into the checked out repository) as well se `git` user to the `bind` group (to be able to use `rndc` command)
 
-      gpasswd -a bind git`
-      gpasswd -a git bind`
+      # gpasswd -a bind git
+      # gpasswd -a git bind
 
 * install `dzonegit` system-wide using pip3
 
-      pip3 install dzonegit
+      # pip3 install dzonegit
 
 * symlink hooks to the gitolite directory:
 
-      cd /var/lib/gitolite3/
-      mkdir -p local/hooks/repo-specific/
-      for h in dzonegit-pre-receive dzonegit-post-receive; do ln -s $(which $h) local/hooks/repo-specific/$h; done
+      # cd /var/lib/gitolite3/
+      # mkdir -p local/hooks/repo-specific/
+      # for h in dzonegit-pre-receive dzonegit-post-receive; do ln -s $(which $h) local/hooks/repo-specific/$h; done
       
 * clone the admin repository, setup users, keys and repositories as usual. Add per repo config variables like this:
 
