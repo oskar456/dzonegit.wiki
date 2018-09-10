@@ -28,7 +28,7 @@
           option hook.pre-receive = dzonegit-pre-receive
           option hook.post-receive = dzonegit-post-receive
           config dzonegit.checkoutpath = /var/lib/dzonegit/dns-masters/
-          config dzonegit.conffiletemplate = /var/lib/dzonegit/conftemplate-bind.json
+          config dzonegit.conffiletemplate = /etc/dzonegit/conftemplate-bind.json
           config dzonegit.conffilepath = /var/lib/dzonegit/dns-masters-bind.conf
           config dzonegit.reconfigcmd = "/usr/sbin/rndc reconfig"
           config dzonegit.zonereloadcmd = "/usr/sbin/rndc reload"
