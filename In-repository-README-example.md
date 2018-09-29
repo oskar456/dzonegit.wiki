@@ -63,8 +63,8 @@ Installing the pre-commit checks
  - download [dzonegit.py](https://raw.githubusercontent.com/oskar456/dzonegit/master/dzonegit.py),
    set in executable and rename/symlink it to your Git hooks repository:
 
-    $ wget -O .git/hooks/pre-commit https://raw.githubusercontent.com/oskar456/dzonegit/master/dzonegit.py
-    $ chmod +x .git/hooks/pre-commit
+        $ wget -O .git/hooks/pre-commit https://raw.githubusercontent.com/oskar456/dzonegit/master/dzonegit.py
+        $ chmod +x .git/hooks/pre-commit
 
  - alternatively, install [dzonegit](https://pypi.org/project/dzonegit/)
    Python package, preferrably into a virtual environment:
