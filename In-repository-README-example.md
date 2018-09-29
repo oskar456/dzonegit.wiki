@@ -60,14 +60,17 @@ Installing the pre-commit checks
 
  - install `/usr/sbin/named-compilezone` (package `bind9utils` in Debian)
  - ensure you have at least Python 3.5
- - install [dzonegit](https://pypi.org/project/dzonegit/) Python package,
-   preferrably into a virtual environment:
+ - download [dzonegit.py](https://raw.githubusercontent.com/oskar456/dzonegit/master/dzonegit.py),
+   set in executable and rename/symlink it to your Git hooks repository:
+
+    $ wget -O .git/hooks/pre-commit https://raw.githubusercontent.com/oskar456/dzonegit/master/dzonegit.py
+    $ chmod +x .git/hooks/pre-commit
+
+ - alternatively, install [dzonegit](https://pypi.org/project/dzonegit/)
+   Python package, preferrably into a virtual environment:
 
         $ python3 -m venv .venv
         $ source .venv/bin/activate
         (.venv)$ pip install dzonegit
         (.venv)$ deactivate
-
- - create a symlink into the hooks directory:
-
         $ ln -s ../../.venv/bin/dzonegit-pre-commit .git/hooks/pre-commit
