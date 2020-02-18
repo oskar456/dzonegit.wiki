@@ -26,6 +26,7 @@
       $ cat >/var/lib/gitolite3/.gitconfig <<EOF
       [filter "dzonegit"]
               smudge = /usr/local/bin/dzonegit-smudge-serial
+      EOF
       
 * clone the admin repository, setup users, keys and repositories as usual. Add per repo config variables like this:
 
