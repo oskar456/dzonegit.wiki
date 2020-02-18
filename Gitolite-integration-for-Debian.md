@@ -23,9 +23,9 @@
 
 * to be able to use `$UNIXTIME` directive, setup a global Git smudge filter:
 
-    $ cat >/var/lib/gitolite3/.gitconfig <<EOF
-    [filter "dzonegit"]
-            smudge = /usr/local/bin/dzonegit-smudge-serial
+        $ cat >/var/lib/gitolite3/.gitconfig <<EOF
+        [filter "dzonegit"]
+                smudge = /usr/local/bin/dzonegit-smudge-serial
       
 * clone the admin repository, setup users, keys and repositories as usual. Add per repo config variables like this:
 
